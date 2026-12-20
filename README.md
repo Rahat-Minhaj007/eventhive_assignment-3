@@ -10,70 +10,79 @@ By the end of this assignment, you should be able to model relationships in an e
 ---
 
 ## Design Considerations
-- The database has three tables: members, books and loans.
-- One member can borrow the same book more than once, and one book can be borrowed by many members.
-- Roles and loan statuses use CHECK constraints instead of ENUM types, so the allowed values are easy to change later.
-- A loan keeps its fee as it was on the day of borrowing. A later change to a book's daily fee does not change old loans.
-- The number of free copies of a book always stays between zero and the total number of copies.
-- Passwords are stored as hashes, never as plain text.
-- Every table has `created_at` and `updated_at` timestamps that fill in automatically.
+
+- The database has three tables: users, events and bookings.
+- One user can book the same event more than once, and one event can be booked by many users.
+- Roles and booking statuses use CHECK constraints instead of ENUM types, so the allowed values are easy to change later.
+- A booking keeps its total price as it was on the day of booking. A later change to an event's ticket price does not change old bookings.
+- The number of available seats of an event always stays between zero and the total number of seats.
+- Passwords are stored as hashes by the application, never as plain text.
+- Every table has `created_at` and `updated_at` timestamps. `created_at` fills in automatically, and `updated_at` is refreshed by a trigger on every update.
+- Deleting an event also deletes its bookings (`ON DELETE CASCADE`), while a user who has events or bookings cannot be deleted.
 - SQL keywords are written in UPPERCASE and every table has a short alias to keep the queries readable.
 
 ---
 
 ## Database Tables
 
-### Members Table
-Stores the people who use the library.
+### Users Table
+
+Stores the people who use the platform.
 
 Attributes:
+
 - id (Primary Key, auto-generated)
 - name (required)
 - email (Unique, required)
 - password (required, hashed)
-- role (member or librarian, default member)
+- role (attendee or organizer, default attendee)
 - created_at, updated_at
 
 ---
 
-### Books Table
-Stores the books the library owns.
+### Events Table
+
+Stores the events that can be booked.
 
 Attributes:
+
 - id (Primary Key, auto-generated)
-- title (required, not unique because two editions can share a title)
-- author (required)
-- category (required)
-- published_year (between 1900 and 2100)
-- total_copies (greater than 0)
-- available_copies (between 0 and total_copies)
-- daily_fee (0 or more, two decimal places)
+- title (required, not unique because two events can share a title)
+- description (required)
+- category (required, for example tech, music, sports)
+- date (required, event start date and time)
+- location (required)
+- total_seats (required, cannot be negative)
+- available_seats (required, between 0 and total_seats)
+- price (required, ticket price, cannot be negative)
+- organizer_id (Foreign Key to users.id, required)
 - created_at, updated_at
 
 ---
 
-### Loans Table
-Stores every time a member borrows a book. It links members and books.
+### Bookings Table
+
+Stores which user booked which event.
 
 Attributes:
+
 - id (Primary Key, auto-generated)
-- book_id (Foreign Key referencing Books)
-- member_id (Foreign Key referencing Members)
-- borrowed_on
-- due_on (must be later than borrowed_on)
-- status (borrowed or returned, default borrowed)
-- total_fee (0 or more, fixed at borrowing time)
+- event_id (Foreign Key to events.id, required, deleted together with the event)
+- attendee_id (Foreign Key to users.id, required)
+- tickets_booked (required, must be greater than zero)
+- total_price (required, price paid at the time of booking, cannot be negative)
+- status (confirmed or cancelled, default confirmed)
 - created_at, updated_at
 
 ---
 
 ## Table Relationships
 
-| Relationship | Forward | Reverse | How to read it |
+| Relationship | Forward | Reverse | Meaning |
 |---|:---:|:---:|---|
-| User organizes events | 1:N | N:1 | An organizer can run zero or more events. Each event has one organizer. |
-| User makes bookings | 1:N | N:1 | A user can make zero or more bookings. Each booking belongs to one user. |
-| Event receives bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
+| users → events | 1:N | N:1 | A user (organizer) can create zero or more events. Each event belongs to one organizer. |
+| users → bookings | 1:N | N:1 | A user (attendee) can make zero or more bookings. Each booking belongs to one attendee. |
+| events → bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
 
 ---
 
