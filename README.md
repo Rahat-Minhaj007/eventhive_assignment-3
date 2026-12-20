@@ -69,11 +69,11 @@ Attributes:
 
 ## Table Relationships
 
-| Relationship | Forward | Reverse | Meaning |
+| Relationship | Forward | Reverse | How to read it |
 |---|:---:|:---:|---|
-| users → events | 1:N | N:1 | A user (organizer) can create zero or more events. Each event belongs to one organizer. |
-| users → bookings | 1:N | N:1 | A user (attendee) can make zero or more bookings. Each booking belongs to one attendee. |
-| events → bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
+| User organizes events | 1:N | N:1 | An organizer can run zero or more events. Each event has one organizer. |
+| User makes bookings | 1:N | N:1 | A user can make zero or more bookings. Each booking belongs to one user. |
+| Event receives bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
 
 ---
 
