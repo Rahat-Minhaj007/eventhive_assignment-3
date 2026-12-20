@@ -151,9 +151,9 @@ The result is sorted by revenue (highest first), then by event ID.
 ---
 
 ## Viva Video
-[Primary Key](https://drive.google.com/file/d/1FWRNxSgjEeelEi00aFCSpFFbgpWvu6Yv/view?usp=sharing)
-[Foreign Key](https://drive.google.com/file/d/173ljxQjJjN_pNc-jkGnpvDILsJ-DZ0my/view?usp=sharing)
-[Where vs Having](https://drive.google.com/file/d/1TVab3epM1_SRaWhMtPNeTYFHKAvmt0Qm/view?usp=sharing)
+[Primary Key](https://drive.google.com/file/d/1FWRNxSgjEeelEi00aFCSpFFbgpWvu6Yv/view?usp=sharing) </br>
+[Foreign Key](https://drive.google.com/file/d/173ljxQjJjN_pNc-jkGnpvDILsJ-DZ0my/view?usp=sharing) </br>
+[Where vs Having](https://drive.google.com/file/d/1TVab3epM1_SRaWhMtPNeTYFHKAvmt0Qm/view?usp=sharing) </br>
 [Joins](https://drive.google.com/file/d/1qsqW9EKhQaVFAmPorypqbwzmdrvxSQ8e/view?usp=sharing)
 
 ---
