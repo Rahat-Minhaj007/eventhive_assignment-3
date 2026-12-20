@@ -99,46 +99,46 @@ All four queries are written in the queries.sql file, in order, and each one is 
 
 ### Query 1: INNER JOIN
 Requirement:  
-Show every loan with the member's name and the book's title, oldest loan first.
+Show every booking with the attendee's name and the event's title, oldest booking first.
 
 Explanation:  
-The loans table is joined to members through member_id and to books through book_id, both with INNER JOIN.  
-Every loan has a valid member and a valid book because of the foreign keys, so no loan is lost.  
-Returned and still-borrowed loans both appear, and ORDER BY loan ID gives the required order.
+The bookings table is joined to users through attendee_id and to events through event_id, both with INNER JOIN.  
+Every booking has a valid attendee and a valid event because of the foreign keys, so no booking is lost.  
+Confirmed and cancelled bookings both appear, and ORDER BY booking ID gives the required order.
 
 ---
 
 ### Query 2: NOT EXISTS
 Requirement:  
-Find books that have never been borrowed.
+Find events that have never been booked.
 
 Explanation:  
-For each book, the inner SELECT looks for any row in loans that points to it.  
-NOT EXISTS keeps the book only when that search finds nothing.  
-A book whose only loan was already returned still has history, so it is not listed.
+For each event, the inner SELECT looks for any row in bookings that points to it.  
+NOT EXISTS keeps the event only when that search finds nothing.  
+An event whose only booking was already cancelled still has history, so it is not listed.
 
 ---
 
 ### Query 3: WHERE
 Requirement:  
-List programming books published in 2020 or later that still have a free copy.
+List tech events starting on or after 1 February 2027, 09:00 (UTC+6), that still have a free seat.
 
 Explanation:  
-Three conditions are joined with AND: the category is programming, the published year is 2020 or later (2020 itself is included), and available_copies is above zero.  
-A new book with no free copy is filtered out.  
-The result is sorted by published year, then by book ID.
+Three conditions are joined with AND: the category is tech, the event date is on or after 1 February 2027, 09:00 (that exact time is included), and available_seats is above zero.  
+A sold-out event is filtered out.  
+The result is sorted by event date (earliest first), then by event ID (newest first).
 
 ---
 
 ### Query 4: GROUP BY and HAVING
 Requirement:  
-Find books returned more than twice and show how many returned loans each has and the fees earned from them.
+Find events with more than two confirmed bookings and show how many confirmed bookings each has, the tickets sold and the revenue earned from them.
 
 Explanation:  
-WHERE removes loans that are still out before the grouping happens, because WHERE filters rows.  
-GROUP BY book ID makes one group per book, which keeps two books with the same title separate.  
-HAVING then removes groups with two or fewer returned loans, because HAVING filters groups after COUNT and SUM are calculated.  
-The result is sorted by fees earned (highest first), then by book ID.
+WHERE removes cancelled bookings before the grouping happens, because WHERE filters rows.  
+GROUP BY event ID makes one group per event, which keeps two events with the same title separate.  
+HAVING then removes groups with two or fewer confirmed bookings, because HAVING filters groups after COUNT and SUM are calculated.  
+The result is sorted by revenue (highest first), then by event ID.
 
 ---
 
@@ -146,14 +146,17 @@ The result is sorted by fees earned (highest first), then by book ID.
 - Clean three-table design with proper keys and constraints
 - Fee snapshot stored at borrowing time
 - Use of INNER JOIN, NOT EXISTS, WHERE, GROUP BY, HAVING, COUNT and SUM
-- Queries tested in PostgreSQL against a small sample dataset (5 members, 7 books, 15 loans)
+- Queries tested in PostgreSQL against a small sample dataset (5 users, 7 events, 15 bookings)
 
 ---
 
 ## Viva Video
-Your video submission link (Google Drive link or YouTube video link: unlisted or public. Make sure the link is publicly accessible, then paste it here)
+[Primary Key](https://drive.google.com/file/d/1FWRNxSgjEeelEi00aFCSpFFbgpWvu6Yv/view?usp=sharing)
+[Foreign Key](https://drive.google.com/file/d/173ljxQjJjN_pNc-jkGnpvDILsJ-DZ0my/view?usp=sharing)
+[Where vs Having](https://drive.google.com/file/d/1TVab3epM1_SRaWhMtPNeTYFHKAvmt0Qm/view?usp=sharing)
+[Joins](https://drive.google.com/file/d/1qsqW9EKhQaVFAmPorypqbwzmdrvxSQ8e/view?usp=sharing)
 
 ---
 
 ## Conclusion
-BookNest shows how a simple library can be modelled with three related tables and queried with joins, existence checks, filters and grouped reports.
+EventHive shows how a simple event management system can be modelled with three related tables and queried with joins, existence checks, filters and grouped reports.
