@@ -87,7 +87,7 @@ Attributes:
 ---
 
 ## ERD
-[EventHive Event Management ERD](https://dbdiagram.io/d/EventHive-6b25e6c4a0e1079a3a9908d3)
+[EventHive Event Management ERD](https://drawsql.app/teams/rahat-minhaj007/diagrams/eventhive-2)
 
 ---
 
@@ -151,10 +151,7 @@ The result is sorted by revenue (highest first), then by event ID.
 ---
 
 ## Viva Video
-[Primary Key](https://drive.google.com/file/d/1FWRNxSgjEeelEi00aFCSpFFbgpWvu6Yv/view?usp=sharing) </br>
-[Foreign Key](https://drive.google.com/file/d/173ljxQjJjN_pNc-jkGnpvDILsJ-DZ0my/view?usp=sharing) </br>
-[Where vs Having](https://drive.google.com/file/d/1TVab3epM1_SRaWhMtPNeTYFHKAvmt0Qm/view?usp=sharing) </br>
-[Joins](https://drive.google.com/file/d/1qsqW9EKhQaVFAmPorypqbwzmdrvxSQ8e/view?usp=sharing)
+[Viva Videos Link](https://drive.google.com/drive/folders/10cerGyB6NS-uJafS5cYjKXAL1UNuwlst?usp=sharing)
 
 ---
 
