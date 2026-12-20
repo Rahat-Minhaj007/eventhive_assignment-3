@@ -72,9 +72,8 @@ Attributes:
 | Relationship | Forward | Reverse | Meaning |
 |---|:---:|:---:|---|
 | users → events | 1:N | N:1 | A user (organizer) can create zero or more events. Each event belongs to one organizer. |
-| events → bookings | 1:N | N:1 | An event can appear in zero or more bookings. Each booking is for one event. |
 | users → bookings | 1:N | N:1 | A user (attendee) can make zero or more bookings. Each booking belongs to one attendee. |
-| users ↔ events | M:N | M:N | A user can book many events and an event can be booked by many users. The bookings table sits in the middle and holds the extra data such as tickets booked, total price and status. |
+| events → bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
 
 ---
 
