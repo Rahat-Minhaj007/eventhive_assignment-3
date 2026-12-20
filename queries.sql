@@ -60,3 +60,26 @@ ORDER BY event_id ASC;
     date ASC,
     id DESC;
 
+-- Query 4
+-- Ticket sales and revenue
+-- Events with more than two confirmed bookings, with the tickets sold and revenue from those bookings.
+-- WHERE removes bookings that are not confirmed BEFORE grouping,
+-- HAVING then keeps only the groups with more than two confirmed bookings.
+-- Grouping by event ID keeps two events with the same title separate.
+SELECT
+  bookings.event_id,
+  events.title,
+  COUNT(status) AS confirmed_bookings,
+  SUM(tickets_booked) AS tickets_sold,
+  SUM(total_price) AS revenue
+FROM
+  bookings
+  JOIN events ON events.id = bookings.event_id
+WHERE
+  status = 'confirmed'
+GROUP BY
+  bookings.event_id,
+  events.title
+HAVING
+  COUNT(status) > 2
+ORDER BY revenue DESC, event_id ASC;
