@@ -41,3 +41,22 @@ WHERE
   )
 ORDER BY event_id ASC;
 
+-- Query 3
+-- Available tech events
+-- Tech events starting on or after 1 Feb 2027, 09:00 (UTC+6), that still have a free seat.
+-- Earliest event first; ties are broken by event ID (newest ID first).
+ SELECT
+    id as event_id,
+    title,
+    available_seats,
+    price
+  FROM
+    events
+  WHERE
+    category = 'tech'
+    AND available_seats > 0
+    AND date >= '2027-02-01 09:00:00+06'
+  ORDER BY
+    date ASC,
+    id DESC;
+
